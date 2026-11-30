@@ -1,7 +1,7 @@
 Date,Member,Role,Task,Files,Status,Notes
 2026-11-05,Lujain,Project coordinator,Created GitHub repository and added team members,-,Done,
 2026-11-22,Lujain,Project coordinator,"Setup files, README, contribution log, reproducibility check",README.md; requirements.txt; .gitignore; contribution_log.csv,Done,Change to Done after upload
-2026-11-22,Nouf,Data lead,Data download script and dataset,data/download_data.py; data/hour.csv,Pending,
+2026-11-22,Nouf,Data lead,Data download script and dataset,data/download_data.py; data/hour.csv,Done,
 2026-11-22,Ajwan,Modelling lead,Shared helpers (split; pipelines; CV; metrics),src/__init__.py; src/utils.py,Done,
 2026-11-22,Nouf,Data lead,"EDA, data quality checks, preprocessing pipeline",notebooks/01_eda_preprocessing.ipynb; report/figures/fig1-fig6; report/results/training_summary.csv; report/results/correlations.csv,Done,Reviewed by Ajwan
 2026-11-22,Ajwan,Modelling lead,Baseline and core models,notebooks/02_models.ipynb; report/results/core_model_results.csv; report/figures/fig7,Done,
