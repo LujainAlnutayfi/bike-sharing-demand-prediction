@@ -8,4 +8,4 @@ Date,Member,Role,Task,Files,Status,Notes
 2026-11-22,Ajwan,Modelling lead,"Ensembles, tuning, final test evaluation",notebooks/03_ensembles_evaluation.ipynb; report/results/*; report/figures/fig8-fig12,Done,Error analysis with Ghaleh
 2026-11-22,Nouf,Data lead,Neural network extension,notebooks/04_extension.ipynb; report/results/extension_*; report/figures/fig13,Done,
 2026-11-22,Ghaleh,Evaluation and reporting lead,"Proposal, final report, error analysis write-up",report/Bike_Sharing_Project_Proposal.pdf; report/Bike_Sharing_Final_Report.docx; report/Bike_Sharing_Final_Report.pdf,Done,
-2026-11-22,Ghaleh,Evaluation and reporting lead,Presentation (all members present a part),presentation/Bike_Sharing_Presentation.pptx,Done,
+2026-11-30,Ghaleh,Evaluation and reporting lead,Presentation (all members present a part),presentation/Bike_Sharing_Presentation.pptx,Done,
