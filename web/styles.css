@@ -1,0 +1,49 @@
+:root{color-scheme:light;--ink:#172922;--muted:#50635a;--green:#d9fa86;--line:#dce6da;--paper:#f5f7f1;--forest:#183e32}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.shell{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+header{background:#112d24;color:white}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.brand{font-weight:800;letter-spacing:-.035em}.brand span{color:var(--green);padding:0 2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a{padding:9px 13px;border-radius:8px;color:#e0ebe3;font-size:.88rem}
+nav a[aria-current]{background:#315044;color:white}
+.intro{padding:44px 0 26px}.eyebrow{font-weight:800;font-size:.72rem;letter-spacing:.13em;margin:0 0 10px}
+h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.072em;margin-bottom:13px}
+.intro>p:last-child,.hint{color:var(--muted)}h2{font-size:1.14rem;letter-spacing:-.025em}
+.demo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;font-size:.84rem;font-weight:700}
+#presets{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit}button{cursor:pointer}
+.demo button{background:white;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:6px 13px}
+.demo button[aria-pressed=true]{background:#e7f6ce;border-color:#a8c685}
+.dashboard{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.card,.outcome{border-radius:17px;padding:23px}.card{background:white;border:1px solid var(--line)}
+fieldset{border:0;border-top:1px solid var(--line);padding:10px 0 0;margin:15px 0 0;min-width:0}
+legend{padding:0 8px 0 0;color:#3d5549;font-size:.8rem;font-weight:800}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+label{display:grid;gap:3px;font-weight:650;font-size:.78rem}
+input,select{min-width:0;width:100%;background:#fafbf8;color:var(--ink);border:1px solid #cdd9cd;border-radius:8px;padding:8px;font-size:.88rem}
+.hint{font-size:.84rem;margin-top:5px}
+.primary{display:flex;justify-content:space-between;width:100%;margin-top:17px;padding:10px 13px;background:var(--green);color:var(--ink);border:1px solid #afcf70;border-radius:9px;font-weight:800}
+.primary:disabled{opacity:.65;cursor:wait}
+.results{display:grid;gap:16px;min-width:0}
+.outcome{background:var(--forest);color:white}.outcome .eyebrow{color:#d9fa86}
+.prediction{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:6px}
+.prediction strong{font-size:clamp(3rem,8vw,5.4rem);line-height:1;letter-spacing:-.07em}
+.outcome p:not(.eyebrow),.prediction span{color:#e0ede3;font-size:.88rem}
+.actual{margin-top:12px;padding-top:10px;border-top:1px solid #59766b}
+canvas{display:block;width:100%;height:175px;margin-top:12px}
+details{margin-top:6px;font-size:.83rem;color:var(--muted)}summary{cursor:pointer}
+#hourly-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:4px 10px;margin-top:8px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.metric strong{display:block;font-size:2rem;letter-spacing:-.05em}.metric span{font-size:.84rem;color:var(--muted)}
+.evaluation-card{margin-bottom:16px}.evaluation-card h2+ p{margin-top:6px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}
+th,td{padding:9px;border-bottom:1px solid var(--line)}th{font-size:.85rem}td{font-size:.9rem}
+th:not(:first-child),td:not(:first-child){text-align:right;white-space:nowrap}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:24px 0;color:var(--muted);font-size:.78rem}
+#status{background:#fff1e4;padding:10px;border-radius:8px;margin-top:12px}
+:focus-visible{outline:2px solid #609319;outline-offset:2px}
+@media(max-width:760px){.dashboard{grid-template-columns:1fr}.shell{width:calc(100% - 28px)}.intro{padding-top:30px}.top{align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:4px}nav a{padding:6px 9px}.card,.outcome{padding:17px}}
