@@ -1,1 +1,73 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike Share · Hourly Demand</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <a class="brand" href="#predict">Bike Share<span> / </span>Demand Lab</a>
+    <nav aria-label="Main navigation">
+      <a href="#predict" aria-current="page">Predict demand</a>
+      <a href="#evaluation">Model evaluation</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <p id="status" role="status" hidden></p>
+  <section id="predict">
+    <div class="intro"><p class="eyebrow">WASHINGTON, D.C. · 2011–2012</p>
+    <h1>Hourly bike demand</h1>
+    <p>Estimate how many bikes will be rented under a given schedule and weather scenario.</p></div>
+    <div class="demo"><span>Try a test-set hour</span><div id="presets">
+      <button type="button" data-preset="rush">Evening commute</button>
+      <button type="button" data-preset="night">Overnight</button>
+      <button type="button" data-preset="weekend">Weekend midday</button>
+    </div></div>
+    <div class="dashboard">
+      <form class="card" id="scenario">
+        <h2>Scenario inputs</h2>
+        <fieldset><legend>Calendar</legend><div class="fields" id="calendar"></div></fieldset>
+        <fieldset><legend>Weather</legend><div class="fields" id="weather"></div>
+          <p class="hint">Weather inputs use the dataset’s normalized 0–1 scale.</p>
+        </fieldset>
+        <button class="primary" id="submit" disabled>Predict demand <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="results">
+        <section class="outcome" aria-live="polite">
+          <p class="eyebrow">RANDOM FOREST ESTIMATE</p>
+          <div class="prediction"><strong id="prediction">—</strong><span>rentals / hour</span></div>
+          <p id="context">Choose a scenario to see its estimate.</p>
+          <p id="actual" class="actual" hidden></p>
+        </section>
+        <section class="card chart-card">
+          <h2>Demand by hour</h2>
+          <p class="hint">Each estimate uses the same calendar and weather inputs.</p>
+          <canvas id="chart" role="img" aria-label="Hourly demand chart"></canvas>
+          <details id="chart-values" hidden><summary>View hourly estimates</summary><div id="hourly-values"></div></details>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="evaluation" hidden>
+    <div class="intro"><p class="eyebrow">RANDOM FOREST · HELD-OUT TEST SET</p>
+    <h1>Model evaluation</h1><p id="period"></p></div>
+    <div class="metrics" id="metrics"></div>
+    <div class="card evaluation-card">
+      <h2>Model comparison</h2>
+      <p class="hint">Validation RMSE across five time-series folds. Lower values are better.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">Mean RMSE</th><th scope="col">Std. dev.</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    </div>
+    <div class="card evaluation-card"><h2>Largest prediction errors</h2>
+      <p>Errors are larger around weekday rush hours, in rainy weather, and on unusual days such as holidays and Hurricane Sandy.</p>
+      <p class="hint">The dataset uses observed weather and covers one city from 2011 to 2012.</p>
+    </div>
+  </section>
+</main>
+<footer class="shell">SW434 · Introduction to Machine Learning <span>Data source · UCI Bike Sharing Dataset</span></footer>
+</body>
+</html>
